@@ -1,0 +1,30 @@
+name: Sync Arabic Extensions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync Arabic sources
+        run: python scripts/sync_arabic.py
+
+      - name: Save updates
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update Arabic extensions"
